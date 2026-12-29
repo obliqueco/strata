@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[package]
+name = "strata-engine"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "An outdoor game engine for native wgpu and browser WebGPU"
+repository = "https://github.com/obliqueco/strata"
+
+[features]
+compiler = ["strata-render/compiler"]
+native-gpu = ["strata-render/native-gpu"]
+
+[dependencies]
+strata-core = { path = "crates/core" }
+strata-audio = { path = "crates/audio" }
+strata-world = { path = "crates/world" }
+strata-render = { path = "crates/render" }
+strata-trace = { path = "crates/trace" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+png = "0.18"
+pollster = "1"
+
+[[example]]
+name = "orbit"
+required-features = ["native-gpu"]
+
+[profile.test]
+opt-level = 2
+
+[profile.release]
+lto = "thin"

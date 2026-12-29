@@ -1,0 +1,29 @@
+[package]
+name = "strata-render"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[features]
+compiler = ["dep:naga"]
+native-gpu = ["dep:wgpu"]
+
+[dependencies]
+strata-core = { path = "../core" }
+strata-world = { path = "../world" }
+strata-trace = { path = "../trace" }
+bytemuck = { version = "1", features = ["derive", "min_const_generics"] }
+gltf = { version = "1", default-features = false, features = ["utils", "names"] }
+naga = { version = "24", features = ["wgsl-in"], optional = true }
+
+[build-dependencies]
+naga = { version = "24", features = ["wgsl-in"] }
+strata-trace = { path = "../trace" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+wgpu = { version = "24", default-features = false, features = ["metal", "dx12", "wgsl"], optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu = { version = "24", default-features = false, features = ["webgpu", "wgsl"] }
+wasm-bindgen = "=0.2.131"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }

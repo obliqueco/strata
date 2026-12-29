@@ -1,0 +1,20 @@
+{
+  "name": "@strata/engine",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "description": "Strata's browser frame loop, simulation, audio and texture adapters",
+  "repository": "github:obliqueco/strata",
+  "exports": {
+    ".": "./web/index.ts",
+    "./display": "./crates/render/src/display.js"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
